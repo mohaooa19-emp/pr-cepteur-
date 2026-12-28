@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Je lis en CP2</title>
+<meta name="description" content="Jeu gratuit de lecture pour le CP2 : syllabes, mots, phrases et petites histoires, avec des exemples de la vie en Guinée. Par Précepteur.">
+<meta name="claude:search" content="Jeu de lecture pour enfants de CP2 en quatre niveaux : syllabes, mots, phrases et mini-textes. L'enfant touche la bonne syllabe, reconstitue des mots illustrés, remet des phrases dans l'ordre et répond à des questions sur une petite histoire, avec score, étoiles et lecture à voix haute. Grandes tuiles bleues et orange faciles à toucher sur téléphone. Application d'apprentissage de la lecture par la méthode syllabique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#56b7e6;--card:#ffffff;--ink:#0f2a47;--soft:#4a5f78;--line:#cfe2ef;--nav:#1c4677;--or:#e8873c;--ok:#1f9d63;--no:#d6453d;--tile:#fff4ea;--grass:#7cc06a;--grass2:#4f9a3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e2238;--card:#1a3553;--ink:#eef5fb;--soft:#a9bfd6;--line:#2c4b6d;--nav:#0a1a2c;--tile:#243f60;--grass:#2f6b3a;--grass2:#22522c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e2238;--card:#1a3553;--ink:#eef5fb;--soft:#a9bfd6;--line:#2c4b6d;--nav:#0a1a2c;--tile:#243f60;--grass:#2f6b3a;--grass2:#22522c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+header{background:var(--nav);color:#fff;padding:12px 16px}
+.hd{max-width:720px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:30px;line-height:1.05;flex:1 1 180px}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.85;margin-top:4px}
+.pill{background:var(--or);color:#1b1206;border-radius:999px;padding:8px 14px;font-weight:700;font-size:16px}
+a.tg{text-decoration:none;display:inline-flex;align-items:center}
+.tg{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;font-size:15px;min-height:44px}
+main{max-width:720px;margin:auto;padding:0 16px 40px}
+.hero{display:block;width:100%;height:150px}
+.ground{background:var(--grass2);height:10px;margin:0 -16px}
+.intro{font-size:19px;font-weight:700;margin:18px 0 12px}
+.note{font-size:14px;color:var(--ink);background:var(--card);border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.lv{display:grid;gap:14px}
+.lvc{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--card);border:0;border-radius:22px;padding:14px;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.14);min-height:84px}
+.lvc:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:28px;font-weight:700}
+.lvc b{font-size:21px;display:block;line-height:1.15}
+.lvc .d{color:var(--soft);font-size:15px;display:block}
+.st{color:var(--or);font-size:22px;letter-spacing:1px;white-space:nowrap}
+.st i{color:var(--line);font-style:normal}
+.lvc .pts{display:block;font-size:13px;color:var(--soft);text-align:right}
+.foot{font-size:14px;margin-top:22px;color:var(--ink);opacity:.85}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 8px;flex-wrap:wrap}
+.back{background:var(--card);border:0;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700}
+.top h2{margin:0;font-size:22px;flex:1 1 120px;line-height:1.1}
+.qn{font-weight:700;font-size:15px}
+.bar{height:12px;background:var(--card);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .35s}
+.card{background:var(--card);border-radius:26px;padding:20px 16px 22px;margin-top:14px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.ask{font-size:20px;font-weight:700;margin:0 0 12px;line-height:1.3}
+.say{display:inline-flex;align-items:center;gap:12px;background:var(--tile);border:3px solid var(--or);border-radius:20px;padding:6px 20px;min-height:56px}
+.say svg{width:30px;height:30px;flex:none}
+.say .big{font-size:58px;font-weight:700;line-height:1.1}
+.say.sm{font-size:17px;font-weight:700;border-width:2px;padding:4px 14px;min-height:44px}
+.fus{font-size:52px;font-weight:700;margin:4px 0 6px;letter-spacing:4px}
+.fus span{color:var(--or)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.t{font-size:36px;font-weight:700;min-height:78px;border-radius:18px;border:3px solid var(--line);background:var(--tile);color:var(--ink);box-shadow:0 3px 0 var(--line);transition:transform .1s}
+.t:active{transform:translateY(2px)}
+.t.ok{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}
+.t.no{background:var(--no);border-color:var(--no);color:#fff;opacity:.5;box-shadow:none;animation:sh .35s}
+.t.used{visibility:hidden}
+.pic svg{width:170px;max-width:60%;height:auto}
+.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
+.sl{min-width:72px;min-height:62px;border:3px dashed var(--soft);border-radius:14px;display:grid;place-items:center;font-size:32px;font-weight:700;padding:0 10px;opacity:.7}
+.sl.f{border-style:solid;border-color:var(--ok);background:var(--tile);opacity:1}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tiles .t{min-width:84px;padding:4px 16px}
+.ws .sl{min-width:54px;min-height:52px;font-size:22px}
+.ws .t{font-size:24px;min-height:58px;min-width:64px;padding:4px 14px}
+.sent{font-size:28px;font-weight:700;line-height:1.4;margin:6px 0}
+.gap{display:inline-block;min-width:90px;border-bottom:4px solid var(--or);color:var(--ok)}
+.txt{text-align:left;font-size:21px;line-height:1.7;background:var(--tile);border-radius:18px;padding:14px 16px;margin:10px 0 14px}
+.txt h3{margin:0 0 6px;font-size:22px;color:var(--or)}
+.oa{display:grid;gap:10px;margin-top:12px}
+.oa .t{font-size:21px;min-height:58px;text-align:left;padding:8px 16px}
+.fb{min-height:36px;font-size:23px;font-weight:700;margin-top:16px;text-align:center}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--no)}
+.go{display:block;margin:12px auto 0;background:var(--or);color:#1b1206;border:0;border-radius:999px;font-size:22px;font-weight:700;padding:12px 40px;min-height:58px;box-shadow:0 4px 0 #b9652a}
+.go.alt{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.end{text-align:center}
+.end .stars{font-size:64px;color:var(--or);letter-spacing:6px;line-height:1.1}
+.end .stars i{color:var(--line);font-style:normal}
+.end h2{font-size:34px;margin:6px 0}
+.end p{font-size:20px;margin:4px 0 14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btns .go{margin:0}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.fb.good,.end .stars{animation:pop .4s}
+@media (max-width:380px){.t{font-size:30px}.say .big{font-size:48px}.fus{font-size:42px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="tg site" href="../../">← Précepteur</a>
+    <h1>Je lis en CP2<small>Syllabes, mots, phrases et petites histoires</small></h1>
+    <span class="pill" id="total">0 point</span>
+    <button class="tg" id="voice" type="button">Voix : oui</button>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <svg class="hero" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="335" cy="40" r="24" fill="#f8c630"/>
+      <path d="M0 118 Q80 80 170 108 T400 98 V150 H0Z" fill="var(--grass)"/>
+      <path d="M0 136 Q120 112 230 130 T400 124 V150 H0Z" fill="var(--grass2)"/>
+      <rect x="150" y="78" width="110" height="52" fill="#fff4ea"/>
+      <path d="M140 81 L205 50 L270 81 Z" fill="#e8873c"/>
+      <rect x="196" y="100" width="18" height="30" fill="#1c4677"/>
+      <rect x="162" y="92" width="22" height="16" fill="#56b7e6" stroke="#1c4677" stroke-width="2"/>
+      <rect x="226" y="92" width="22" height="16" fill="#56b7e6" stroke="#1c4677" stroke-width="2"/>
+      <text x="205" y="73" font-size="11" text-anchor="middle" fill="#fff" font-family="Andika,sans-serif" font-weight="700">ÉCOLE</text>
+      <path d="M285 130 V58" stroke="#5a5a5a" stroke-width="2.5"/>
+      <rect x="286" y="58" width="10" height="18" fill="#ce1126"/><rect x="296" y="58" width="10" height="18" fill="#fcd116"/><rect x="306" y="58" width="10" height="18" fill="#009460"/>
+      <rect x="66" y="88" width="10" height="42" fill="#7a5230"/>
+      <circle cx="71" cy="72" r="30" fill="#2f7d32"/><circle cx="48" cy="86" r="18" fill="#2f7d32"/><circle cx="94" cy="86" r="18" fill="#2f7d32"/>
+      <ellipse cx="60" cy="80" rx="4" ry="5" fill="#f5a623"/><ellipse cx="84" cy="68" rx="4" ry="5" fill="#f5a623"/><ellipse cx="74" cy="94" rx="4" ry="5" fill="#f5a623"/><ellipse cx="48" cy="94" rx="4" ry="5" fill="#f5a623"/>
+    </svg>
+    <div class="ground"></div>
+    <p class="intro">Choisis un niveau. On commence par les syllabes !</p>
+    <p class="note" id="novoice" hidden>Ce téléphone n'a pas de voix française : le jeu marche quand même, sans le son.</p>
+    <div class="lv" id="levels"></div>
+    <p class="foot">Exemples tirés de la vie en Guinée : marché de Madina, taxi, pirogue, mangue, fonio. Les étoiles restent sur ce téléphone.</p>
+  </section>
+
+  <section id="game" hidden>
+    <div class="top">
+      <button class="back" id="back" type="button">← Niveaux</button>
+      <h2 id="lvname"></h2>
+      <span class="qn" id="qn"></span>
+      <span class="pill" id="score">0</span>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="card">
+      <div id="q"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <button class="go" id="next" type="button" hidden>Suivant →</button>
+    </div>
+  </section>
+
+  <section id="end" class="end" hidden>
+    <div class="card">
+      <div class="stars" id="estars"></div>
+      <h2 id="etitle"></h2>
+      <p id="etext"></p>
+      <div class="btns">
+        <button class="go" id="again" type="button">Rejouer</button>
+        <button class="go" id="nextlv" type="button">Niveau suivant →</button>
+        <button class="go alt" id="tohome" type="button">Tous les niveaux</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const KEY = 'jelis-cp2-v1';
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const mix = (a, b) => { const out = []; while (a.length || b.length) { if (a.length) out.push(a.shift()); if (a.length) out.push(a.shift()); if (b.length) out.push(b.shift()); } return out; };
+
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#e8873c"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#e8873c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+const LV = [
+  { name: 'Les syllabes', desc: 'Je reconnais et je forme des syllabes.', color: '#e8873c' },
+  { name: 'Les mots', desc: 'Je range les syllabes pour écrire le mot.', color: '#0071b7' },
+  { name: 'Les phrases', desc: 'Je remets les mots dans le bon ordre.', color: '#1c4677' },
+  { name: 'Les petites histoires', desc: 'Je lis un mini-texte et je réponds.', color: '#c2416b' }
+];
+
+/* ---------- Pictures ---------- */
+const W = '<circle cx="CX" cy="CY" r="R" fill="#263445"/><circle cx="CX" cy="CY" r="r2" fill="#c9d3dc"/>';
+const wheel = (x, y, r) => W.replace(/CX/g, x).replace(/CY/g, y).replace('r="R"', `r="${r}"`).replace('r="r2"', `r="${Math.round(r * .42)}"`);
+const PIC = {
+  moto: `<svg viewBox="0 0 120 100">${wheel(28,70,16)}${wheel(92,70,16)}<path d="M28 70 L50 50 H74 L92 70" stroke="#263445" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M42 50 Q60 30 82 44 L76 54 H46 Z" fill="#d6453d"/><path d="M80 44 L86 30 H98" stroke="#263445" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="38" y="42" width="24" height="7" rx="3" fill="#263445"/></svg>`,
+  taxi: `<svg viewBox="0 0 120 100"><path d="M10 66 V54 Q12 46 24 43 L36 28 H82 L96 43 Q110 46 110 56 V66 Z" fill="#f2c230"/><path d="M40 32 H58 V43 H31 Z M62 32 H79 L90 43 H62 Z" fill="#bfe3f5"/><rect x="47" y="16" width="26" height="11" rx="2" fill="#1c4677"/><text x="60" y="25" font-size="8" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">TAXI</text><rect x="10" y="54" width="100" height="5" fill="#1f9d63"/>${wheel(34,68,11)}${wheel(86,68,11)}</svg>`,
+  banane: `<svg viewBox="0 0 120 100"><path d="M24 30 Q30 80 98 70 Q106 67 101 61 Q52 66 39 25 Z" fill="#f5d03b" stroke="#c9a21f" stroke-width="2"/><path d="M39 26 L36 16 L28 18 L31 30 Z" fill="#6b4f2a"/><circle cx="100" cy="65" r="3" fill="#6b4f2a"/></svg>`,
+  papaye: `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="54" rx="30" ry="40" fill="#4f9a3a"/><ellipse cx="60" cy="54" rx="25" ry="35" fill="#f08a3c"/><ellipse cx="60" cy="56" rx="10" ry="19" fill="#f6b27a"/><g fill="#2b2b2b"><circle cx="57" cy="47" r="2.6"/><circle cx="63" cy="52" r="2.6"/><circle cx="57" cy="58" r="2.6"/><circle cx="63" cy="63" r="2.6"/><circle cx="60" cy="69" r="2.6"/><circle cx="60" cy="41" r="2.6"/></g></svg>`,
+  mouton: `<svg viewBox="0 0 120 100"><g fill="#3a3a3a"><rect x="40" y="64" width="6" height="24" rx="2"/><rect x="54" y="66" width="6" height="22" rx="2"/><rect x="72" y="66" width="6" height="22" rx="2"/><rect x="86" y="64" width="6" height="24" rx="2"/></g><g fill="#f4f1ea" stroke="#d2cab8" stroke-width="2"><circle cx="48" cy="52" r="14"/><circle cx="64" cy="46" r="15"/><circle cx="80" cy="52" r="14"/><circle cx="64" cy="62" r="15"/><circle cx="88" cy="62" r="10"/><circle cx="44" cy="64" r="10"/></g><ellipse cx="27" cy="52" rx="11" ry="14" fill="#3a3a3a"/><ellipse cx="18" cy="45" rx="7" ry="3.5" fill="#3a3a3a"/><circle cx="24" cy="48" r="2.2" fill="#fff"/></svg>`,
+  poule: `<svg viewBox="0 0 120 100"><path d="M36 50 Q36 82 66 82 Q96 82 94 54 L106 34 Q92 44 82 46 Q70 30 54 40 Z" fill="#f4ede0" stroke="#c9b99b" stroke-width="2"/><circle cx="40" cy="38" r="14" fill="#f4ede0" stroke="#c9b99b" stroke-width="2"/><path d="M32 27 Q34 17 38 24 Q41 15 44 24 Q49 17 48 28 Z" fill="#d6453d"/><path d="M27 37 L17 41 L27 44 Z" fill="#e8a33c"/><circle cx="36" cy="35" r="2.5" fill="#222"/><path d="M30 46 Q30 55 36 52 Z" fill="#d6453d"/><path d="M58 82 V94 M74 82 V94" stroke="#e8a33c" stroke-width="3"/></svg>`,
+  pirogue: `<svg viewBox="0 0 120 100"><rect x="0" y="64" width="120" height="36" rx="6" fill="#56b7e6"/><path d="M6 52 Q60 82 114 52 L105 64 Q60 86 15 64 Z" fill="#8a5a2b"/><path d="M11 57 Q60 80 109 57" stroke="#e8873c" stroke-width="4" fill="none"/><path d="M13 61 Q60 83 107 61" stroke="#1f9d63" stroke-width="3" fill="none"/><circle cx="60" cy="40" r="7" fill="#6b4226"/><path d="M60 47 V60" stroke="#1c4677" stroke-width="7" stroke-linecap="round"/><path d="M46 36 L82 74" stroke="#5a3a1a" stroke-width="3" stroke-linecap="round"/><path d="M22 84 Q32 80 42 84 T62 84 M70 92 Q80 88 90 92 T110 92" stroke="#fff" stroke-width="2" fill="none" opacity=".75"/></svg>`,
+  soleil: `<svg viewBox="0 0 120 100"><g stroke="#f2a51e" stroke-width="5" stroke-linecap="round"><path d="M60 6 V19 M60 81 V94 M16 50 H29 M91 50 H104 M29 19 L38 28 M91 19 L82 28 M29 81 L38 72 M91 81 L82 72"/></g><circle cx="60" cy="50" r="22" fill="#f8c630"/></svg>`,
+  ballon: `<svg viewBox="0 0 120 100"><circle cx="60" cy="50" r="38" fill="#fff" stroke="#263445" stroke-width="3"/><path d="M60 34 L74 44 L69 60 H51 L46 44 Z" fill="#263445"/><path d="M60 34 V13 M74 44 L95 37 M69 60 L81 80 M51 60 L39 80 M46 44 L25 37" stroke="#263445" stroke-width="3"/></svg>`,
+  tomate: `<svg viewBox="0 0 120 100"><circle cx="60" cy="58" r="34" fill="#e0412f"/><ellipse cx="47" cy="46" rx="8" ry="5" fill="#fff" opacity=".35"/><path d="M60 26 L52 18 L57 27 L43 29 L57 31 L53 40 L62 33 L70 40 L66 31 L79 29 L65 27 L70 18 Z" fill="#3e8a37"/></svg>`,
+  lune: `<svg viewBox="0 0 120 100"><rect width="120" height="100" rx="14" fill="#1c3a5e"/><circle cx="56" cy="52" r="30" fill="#f7e27a"/><circle cx="72" cy="42" r="26" fill="#1c3a5e"/><circle cx="96" cy="76" r="2" fill="#fff"/><circle cx="100" cy="20" r="1.8" fill="#fff"/><circle cx="18" cy="18" r="1.8" fill="#fff"/></svg>`,
+  mangue: `<svg viewBox="0 0 120 100"><path d="M40 32 Q70 14 88 40 Q100 72 70 86 Q40 94 32 66 Q26 46 40 32 Z" fill="#f5a623"/><path d="M40 32 Q56 22 72 28 Q50 34 38 52 Z" fill="#7cb342" opacity=".85"/><path d="M60 24 Q62 15 68 10" stroke="#6b4f2a" stroke-width="3" fill="none"/><path d="M66 14 Q80 5 92 16 Q78 21 66 14 Z" fill="#3e8a37"/></svg>`
+};
+
+/* ---------- Contents ---------- */
+const CONS = ['m','p','b','t','l','r','s','f','n','d','k','v'];
+const VOW = ['a','i','o','u','é','e'];
+const CSIM = { m:'n', n:'m', p:'b', b:'d', d:'b', t:'d', l:'r', r:'l', s:'z', f:'v', v:'f', k:'g' };
+const VSIM = { a:'o', o:'a', i:'é', é:'i', u:'ou', e:'é' };
+function sylOpts(c, v) {
+  const t = c + v, set = new Set([t]);
+  for (const x of shuffle([v + c, CSIM[c] + v, c + VSIM[v], CSIM[c] + VSIM[v], pick(CONS) + v, c + pick(VOW)])) { if (set.size >= 4) break; set.add(x); }
+  while (set.size < 4) set.add(pick(CONS) + pick(VOW));
+  return shuffle([...set]);
+}
+function sylPairs(n) {
+  const seen = new Set(), out = [];
+  while (out.length < n) { const c = pick(CONS), v = pick(VOW); if (!seen.has(c + v)) { seen.add(c + v); out.push([c, v]); } }
+  return out;
+}
+
+const WORDS = [
+  ['moto',['mo','to']], ['taxi',['ta','xi']], ['banane',['ba','na','ne']], ['papaye',['pa','pa','ye']],
+  ['mouton',['mou','ton']], ['poule',['pou','le']], ['pirogue',['pi','ro','gue']], ['soleil',['so','leil']],
+  ['ballon',['bal','lon']], ['tomate',['to','ma','te']], ['lune',['lu','ne']], ['mangue',['man','gue']]
+];
+
+const SENT = [
+  'Fanta mange une mangue.', 'Sékou va à l\'école.', 'Le taxi roule vite.', 'Papa achète du riz.',
+  'Binta lave les bols.', 'La poule mange le riz.', 'Moussa joue au ballon.', 'Maman prépare le fonio.',
+  'La pirogue est sur la mer.', 'Il fait chaud à Conakry.', 'Aïssatou lit son livre.', 'Le mouton est dans la cour.'
+];
+const MISS = [
+  ['Fanta boit de', '.', 'l\'eau', ['la moto','le ballon']],
+  ['La', 'chante le matin.', 'poule', ['table','pirogue']],
+  ['Sékou porte son', 'à l\'école.', 'sac', ['mouton','taxi']],
+  ['Le soleil', 'dans le ciel.', 'brille', ['mange','court']],
+  ['Maman va au', 'de Madina.', 'marché', ['ballon','lit']],
+  ['Le pêcheur monte dans la', '.', 'pirogue', ['mangue','poule']],
+  ['Grand-mère prépare la', 'de riz.', 'sauce', ['moto','route']]
+];
+
+const TEXTS = [
+  { title: 'Au marché de Madina', text: 'Samedi, Binta va au marché de Madina avec sa maman. Elles achètent des mangues et du riz. Binta porte le panier. Le soir, toute la famille mange ensemble.',
+    qs: [['Où va Binta ?','au marché de Madina',['à l\'école','à la plage']], ['Qu\'achètent-elles ?','des mangues et du riz',['du pain et du lait','des poissons']], ['Qui porte le panier ?','Binta',['maman','papa']]] },
+  { title: 'La pluie à Conakry', text: 'Il pleut fort à Conakry. Sékou met ses bottes. Il prend son parapluie et va à l\'école. En classe, il lit avec ses amis.',
+    qs: [['Quel temps fait-il ?','Il pleut.',['Il fait très chaud.','Il y a du vent.']], ['Qu\'est-ce que Sékou met ?','ses bottes',['son boubou','ses lunettes']], ['Que fait Sékou en classe ?','Il lit avec ses amis.',['Il dort.','Il mange.']]] },
+  { title: 'Le match dans la cour', text: 'Après l\'école, Moussa et Ibrahima jouent au ballon dans la cour. Moussa marque un but. Ibrahima applaudit. Les deux amis rentrent à la maison, très contents.',
+    qs: [['Où jouent les enfants ?','dans la cour',['à la plage','au marché']], ['Qui marque un but ?','Moussa',['Ibrahima','le maître']], ['Comment rentrent-ils ?','très contents',['tristes','fâchés']]] },
+  { title: 'Chez grand-père à Labé', text: 'Pendant les vacances, Aïssatou va chez son grand-père à Labé. Le matin, il fait frais. Grand-père a un mouton et trois poules. Aïssatou leur donne à manger.',
+    qs: [['Chez qui va Aïssatou ?','chez son grand-père',['chez sa tante','chez son maître']], ['Combien de poules a grand-père ?','trois',['une','dix']], ['Quel temps fait-il le matin ?','Il fait frais.',['Il fait très chaud.','Il pleut.']]] }
+];
+
+function round(n) {
+  if (n === 0) {
+    const p = sylPairs(8);
+    return p.map(([c, v], i) => i % 3 === 2
+      ? { type: 'fus', c, v, ans: c + v, opts: sylOpts(c, v), speak: c + v }
+      : { type: 'syl', ans: c + v, opts: sylOpts(c, v), speak: c + v });
+  }
+  if (n === 1) {
+    const all = WORDS.flatMap(w => w[1]);
+    return shuffle(WORDS).slice(0, 8).map(([w, parts]) => {
+      let extra; do { extra = pick(all); } while (parts.includes(extra));
+      let tiles; do { tiles = shuffle([...parts, extra]); } while (tiles.slice(0, parts.length).join() === parts.join());
+      return { type: 'build', kind: 'w', full: w, parts, tiles, pic: w };
+    });
+  }
+  if (n === 2) {
+    const b = shuffle(SENT).slice(0, 5).map(s => {
+      const parts = s.split(' ');
+      let tiles; do { tiles = shuffle(parts); } while (tiles.join() === parts.join());
+      return { type: 'build', kind: 's', full: s, parts, tiles };
+    });
+    const m = shuffle(MISS).slice(0, 3).map(([a, z, ans, wrong]) => ({ type: 'miss', a, z, ans, opts: shuffle([ans, ...wrong]), full: (a + ' ' + ans + (z === '.' ? '.' : ' ' + z)) }));
+    return mix(b, m);
+  }
+  return shuffle(TEXTS).slice(0, 2).flatMap(t => t.qs.map(([q, ans, wrong], i) => ({ type: 'text', t, i, q, ans, opts: shuffle([ans, ...wrong]), speak: i === 0 ? null : q })));
+}
+
+/* ---------- State ---------- */
+let S = { best: {}, voice: true };
+let G = null;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- Voice ---------- */
+let VO = null, hasSpeech = 'speechSynthesis' in window;
+function pickVoice() {
+  if (!hasSpeech) return;
+  try { const vs = speechSynthesis.getVoices(); VO = vs.find(v => /^fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null; if (vs.length) $('#novoice').hidden = !!VO; } catch (e) {}
+}
+function say(t, queue) {
+  if (!S.voice || !t || !hasSpeech) return;
+  try {
+    if (!queue) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'fr-FR'; if (VO) u.voice = VO; u.rate = .82;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function setVoiceBtn() { $('#voice').textContent = 'Voix : ' + (S.voice ? 'oui' : 'non'); $('#voice').setAttribute('aria-pressed', S.voice); }
+
+/* ---------- Home ---------- */
+const starTxt = (n, max = 3) => '★'.repeat(n) + '<i>' + '★'.repeat(max - n) + '</i>';
+function renderHome() {
+  const tot = Object.values(S.best).reduce((s, b) => s + (b.score || 0), 0);
+  $('#total').textContent = tot + (tot > 1 ? ' points' : ' point');
+  $('#levels').innerHTML = LV.map((l, i) => {
+    const b = S.best[i] || { stars: 0, score: 0 };
+    return `<button class="lvc" type="button" data-lv="${i}"><span class="num" style="background:${l.color}">${i + 1}</span><span><b>${l.name}</b><span class="d">${l.desc}</span></span><span><span class="st" aria-label="${b.stars} étoiles sur 3">${starTxt(b.stars)}</span>${b.score ? `<span class="pts">${b.score} pts</span>` : ''}</span></button>`;
+  }).join('');
+}
+function show(id) { for (const s of ['home', 'game', 'end']) $('#' + s).hidden = s !== id; window.scrollTo(0, 0); }
+
+/* ---------- Game ---------- */
+const PRAISE = ['Bravo !', 'Très bien !', 'Super !', 'Excellent !', 'Tu lis bien !', 'Génial, continue !'];
+const TRY = ['Essaie encore !', 'Presque ! Regarde bien.', 'Pas tout à fait, réessaie !', 'Courage, tu vas y arriver !'];
+
+function startLevel(n) { G = { lv: n, qs: round(n), i: 0, score: 0, errs: 0 }; show('game'); $('#lvname').textContent = LV[n].name; renderQ(); }
+
+function renderQ() {
+  const q = G.qs[G.i]; G.qerr = 0; G.done = false; q.f = 0;
+  $('#fb').textContent = ''; $('#fb').className = 'fb'; $('#next').hidden = true;
+  $('#prog').style.width = (G.i / G.qs.length * 100) + '%';
+  $('#qn').textContent = (G.i + 1) + ' / ' + G.qs.length;
+  $('#score').textContent = G.score + ' pts';
+  $('#q').innerHTML = VIEW[q.type](q);
+  say(q.speak);
+}
+
+const tiles = (arr, cls = 'opts') => `<div class="${cls}">${arr.map((o, i) => `<button class="t" type="button" data-o="${i}">${o}</button>`).join('')}</div>`;
+const VIEW = {
+  syl: q => `<p class="ask">Écoute et touche la même syllabe</p><button class="say" type="button" data-say="${q.ans}">${SPK}<span class="big">${q.ans}</span></button>${tiles(q.opts)}`,
+  fus: q => `<p class="ask">J'assemble les lettres. Quelle syllabe ?</p><div class="fus">${q.c} <span>+</span> ${q.v}</div><button class="say sm" type="button" data-say="${q.ans}">${SPK} Écouter</button>${tiles(q.opts)}`,
+  build: q => {
+    const w = q.kind === 'w';
+    return `${w ? `<div class="pic">${PIC[q.pic]}</div><p class="ask">Range les syllabes pour écrire le mot</p>` : `<p class="ask">Remets les mots dans l'ordre pour faire la phrase</p>`}
+      <div class="${w ? '' : 'ws'}"><div class="slots">${q.parts.map((_, i) => `<span class="sl" id="sl${i}"></span>`).join('')}</div>
+      <div class="tiles">${q.tiles.map((t, i) => `<button class="t" type="button" data-k="${i}">${t}</button>`).join('')}</div></div>
+      <p style="margin:16px 0 0"><button class="say sm" type="button" data-say="${q.full}">${SPK} ${w ? 'Écouter le mot' : 'Écouter la phrase'}</button></p>`;
+  },
+  miss: q => `<p class="ask">Quel mot manque ? Choisis le bon.</p><p class="sent">${q.a} <span class="gap" id="gap">&nbsp;</span>${q.z === '.' ? '.' : ' ' + q.z}</p>${tiles(q.opts, 'oa')}`,
+  text: q => `<div class="txt"><h3>${q.t.title}</h3>${q.t.text}</div><button class="say sm" type="button" data-say="${q.t.text}">${SPK} Écouter l'histoire</button><p class="ask" style="margin-top:16px">${q.q}</p>${tiles(q.opts, 'oa')}`
+};
+
+function win() {
+  G.done = true;
+  const pts = G.qerr ? 5 : 10; G.score += pts;
+  $('#score').textContent = G.score + ' pts';
+  const p = pick(PRAISE);
+  $('#fb').textContent = p + ' +' + pts; $('#fb').className = 'fb good';
+  say(p, true);
+  $('#next').textContent = G.i + 1 < G.qs.length ? 'Suivant →' : 'Voir mon résultat';
+  $('#next').hidden = false;
+}
+function miss(b) {
+  G.qerr++; G.errs++;
+  const m = pick(TRY);
+  $('#fb').textContent = m; $('#fb').className = 'fb bad';
+  b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+  try { navigator.vibrate && navigator.vibrate(80); } catch (e) {}
+}
+
+$('#q').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.say !== undefined) { say(b.dataset.say); return; }
+  if (G.done) return;
+  const q = G.qs[G.i];
+  if (b.dataset.o !== undefined) {
+    const v = q.opts[+b.dataset.o];
+    if (v === q.ans) {
+      b.classList.add('ok');
+      for (const x of document.querySelectorAll('#q [data-o]')) x.disabled = true;
+      if (q.type === 'miss') { $('#gap').textContent = v; say(q.full); }
+      else say(v);
+      win();
+    } else { miss(b); b.disabled = true; setTimeout(() => b.classList.remove('no'), 400); b.style.opacity = '.45'; }
+  } else if (b.dataset.k !== undefined) {
+    const txt = q.tiles[+b.dataset.k];
+    if (txt === q.parts[q.f]) {
+      const sl = $('#sl' + q.f); sl.textContent = txt; sl.classList.add('f');
+      b.classList.add('used'); b.disabled = true; q.f++;
+      if (q.f === q.parts.length) { say(q.full); win(); }
+      else if (q.kind === 'w') say(txt);
+      else $('#fb').textContent = '';
+    } else { miss(b); setTimeout(() => b.classList.remove('no'), 400); }
+  }
+});
+
+$('#next').addEventListener('click', () => { G.i++; if (G.i >= G.qs.length) endLevel(); else renderQ(); });
+$('#back').addEventListener('click', () => { try { speechSynthesis.cancel(); } catch (e) {} renderHome(); show('home'); });
+
+function endLevel() {
+  const stars = G.errs <= 1 ? 3 : G.errs <= 4 ? 2 : 1;
+  const old = S.best[G.lv] || { stars: 0, score: 0 };
+  S.best[G.lv] = { stars: Math.max(stars, old.stars), score: Math.max(G.score, old.score) };
+  save();
+  $('#estars').innerHTML = starTxt(stars);
+  const t = stars === 3 ? 'Champion de la lecture !' : stars === 2 ? 'Bien joué !' : 'Tu as fini, bravo !';
+  $('#etitle').textContent = t;
+  $('#etext').textContent = `Tu as gagné ${G.score} points` + (G.errs ? `, avec ${G.errs} essai${G.errs > 1 ? 's' : ''} à refaire.` : ', sans aucune erreur !') + (stars < 3 ? ' Rejoue pour gagner 3 étoiles.' : '');
+  $('#nextlv').hidden = G.lv >= LV.length - 1;
+  show('end');
+  say(t);
+}
+$('#again').addEventListener('click', () => startLevel(G.lv));
+$('#nextlv').addEventListener('click', () => startLevel(G.lv + 1));
+$('#tohome').addEventListener('click', () => { renderHome(); show('home'); });
+$('#levels').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b) startLevel(+b.dataset.lv); });
+$('#voice').addEventListener('click', () => { S.voice = !S.voice; if (!S.voice) { try { speechSynthesis.cancel(); } catch (e) {} } else say('La voix est activée.'); setVoiceBtn(); save(); });
+
+/* ---------- Boot ---------- */
+function start(d) {
+  if (d && d.best) S = Object.assign(S, d);
+  else { try { const x = JSON.parse(localStorage.getItem(KEY) || 'null'); if (x && x.best) S = Object.assign(S, x); } catch (e) {} }
+  if (!hasSpeech) { $('#novoice').hidden = false; $('#voice').hidden = true; }
+  else { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
+  setVoiceBtn(); renderHome(); show('home');
+  window.claude?.hot?.snapshot?.(() => ({ best: S.best, voice: S.voice }));
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
